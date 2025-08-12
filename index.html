@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day AI Learning Path</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        .learning-path {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .day-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .day-header {
+            padding: 15px 20px;
+            background-color: var(--light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .day-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .day-header .day-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .day-header .day-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .day-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .day-card.active .day-content {
+            padding: 20px;
+            max-height: 1000px;
+            border-top: 1px solid #eee;
+        }
+        
+        .lesson-topic {
+            color: var(--secondary);
+            margin-top: 0;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .lesson-content {
+            padding: 10px 0;
+        }
+        
+        .lesson-section {
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .section-content {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        
+        ul.resources-list {
+            padding-left: 20px;
+        }
+        
+        ul.resources-list li {
+            margin-bottom: 5px;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        .toggle-all-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .toggle-all-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .progress-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .day-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .progress-container {
+                flex-direction: column;
+            }
+            
+            .progress-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 30-Day AI Learning Path</h1>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+        
+        <button class="toggle-all-btn" id="toggleAllBtn">Expand All Days</button>
+        
+        <div class="learning-path" id="learningPath">
+            <!-- Days will be added here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // 30-Day Learning Path Data
+        const learningPath = [
+            // Week 1: Fundamentals
+            {
+                day: 1,
+                title: "Python Basics & Setup",
+                status: "pending",
+                content: {
+                    topic: "Programming Fundamentals with Python",
+                    whatToLearn: [
+                        "Python syntax (variables, loops, functions)",
+                        "NumPy for numerical operations",
+                        "Pandas for data handling",
+                        "Matplotlib for basic visualization"
+                    ],
+                    exercises: [
+                        "Write a function that calculates factorial",
+                        "Create a Pandas DataFrame from a dictionary",
+                        "Plot a simple line graph using Matplotlib"
+                    ],
+                    resources: [
+                        "<a href='https://www.learnpython.org/' target='_blank'>LearnPython.org Interactive Tutorial</a>",
+                        "<a href='https://numpy.org/doc/stable/user/quickstart.html' target='_blank'>NumPy Quickstart</a>",
+                        "Book: 'Python Crash Course' by Eric Matthes"
+                    ],
+                    codeExample: `import numpy as np
+import pandas as pd
+
+# Create a NumPy array
+arr = np.array([1, 2, 3, 4, 5])
+
+# Create a Pandas DataFrame
+data = {'Name': ['Alice', 'Bob'], 'Age': [25, 30]}
+df = pd.DataFrame(data)`
+                }
+            },
+            {
+                day: 2,
+                title: "Math for AI Fundamentals",
+                status: "pending",
+                content: {
+                    topic: "Essential Mathematics for Machine Learning",
+                    whatToLearn: [
+                        "Linear algebra (vectors, matrices, operations)",
+                        "Probability basics (distributions, Bayes' theorem)",
+                        "Calculus concepts (derivatives, gradients)"
+                    ],
+                    exercises: [
+                        "Implement matrix multiplication without libraries",
+                        "Calculate probability of dice rolls",
+                        "Find the derivative of x² + 3x + 2"
+                    ],
+                    resources: [
+                        "<a href='https://www.khanacademy.org/math/linear-algebra' target='_blank'>Khan Academy Linear Algebra</a>",
+                        "3Blue1Brown's <a href='https://www.youtube.com/playlist?list=PLZHQObOWTQDDOjZzFwRrk9CLkGRGboYJ' target='_blank'>Essence of Linear Algebra</a>",
+                        "Book: 'Mathematics for Machine Learning'"
+                    ]
+                }
+            },
+            {
+                day: 3,
+                title: "First Machine Learning Model",
+                status: "pending",
+                content: {
+                    topic: "Introduction to Supervised Learning",
+                    whatToLearn: [
+                        "What is machine learning?",
+                        "Linear regression concept",
+                        "Train-test split",
+                        "scikit-learn basics"
+                    ],
+                    exercises: [
+                        "Implement linear regression on house price data",
+                        "Calculate mean squared error manually",
+                        "Visualize the regression line"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/linear_model.html' target='_blank'>scikit-learn Linear Models</a>",
+                        "Andrew Ng's <a href='https://www.coursera.org/learn/machine-learning' target='_blank'>Machine Learning Course</a> (Week 1)"
+                    ],
+                    codeExample: `from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# Sample data
+X = [[1], [2], [3]]  # Features
+y = [2, 4, 6]        # Labels
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict
+prediction = model.predict([[4]])
+print("Prediction for input 4:", prediction)`
+                }
+            },
+            {
+                day: 4,
+                title: "Classification with Logistic Regression",
+                status: "pending",
+                content: {
+                    topic: "Binary Classification Models",
+                    whatToLearn: [
+                        "Logistic regression vs linear regression",
+                        "Sigmoid function",
+                        "Classification metrics (accuracy, precision, recall)"
+                    ],
+                    exercises: [
+                        "Implement logistic regression on Titanic dataset",
+                        "Calculate confusion matrix",
+                        "Try different classification thresholds"
+                    ],
+                    resources: [
+                        "<a href='https://www.kaggle.com/c/titanic' target='_blank'>Kaggle Titanic Competition</a>",
+                        "Article: <a href='https://towardsdatascience.com/logistic-regression-explained-9ee73cede081' target='_blank'>Logistic Regression Explained</a>"
+                    ]
+                }
+            },
+            {
+                day: 5,
+                title: "Neural Networks Fundamentals",
+                status: "pending",
+                content: {
+                    topic: "Introduction to Deep Learning",
+                    whatToLearn: [
+                        "Perceptrons and activation functions",
+                        "Forward and backward propagation",
+                        "Implementing a neural network from scratch"
+                    ],
+                    exercises: [
+                        "Create a single-layer neural network for XOR problem",
+                        "Implement ReLU activation function",
+                        "Train a network on MNIST dataset"
+                    ],
+                    resources: [
+                        "Book: 'Neural Networks and Deep Learning' by Michael Nielsen",
+                        "Interactive: <a href='http://playground.tensorflow.org' target='_blank'>TensorFlow Playground</a>"
+                    ]
+                }
+            },
+            {
+                day: 6,
+                title: "Decision Trees and Random Forests",
+                status: "pending",
+                content: {
+                    topic: "Tree-Based Models",
+                    whatToLearn: [
+                        "How decision trees make splits",
+                        "Entropy and Gini impurity",
+                        "Ensemble methods with random forests"
+                    ],
+                    exercises: [
+                        "Implement a decision tree classifier",
+                        "Compare performance with random forest",
+                        "Visualize decision boundaries"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/tree.html' target='_blank'>scikit-learn Decision Trees</a>",
+                        "Article: <a href='https://towardsdatascience.com/understanding-random-forest-58381e0602d2' target='_blank'>Understanding Random Forests</a>"
+                    ]
+                }
+            },
+            {
+                day: 7,
+                title: "Model Evaluation Metrics",
+                status: "pending",
+                content: {
+                    topic: "Measuring Model Performance",
+                    whatToLearn: [
+                        "Accuracy, precision, recall, F1 score",
+                        "ROC curves and AUC",
+                        "Cross-validation techniques"
+                    ],
+                    exercises: [
+                        "Calculate metrics manually from a confusion matrix",
+                        "Plot ROC curve for a classifier",
+                        "Implement k-fold cross-validation"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/model_evaluation.html' target='_blank'>scikit-learn Model Evaluation</a>",
+                        "Interactive: <a href='https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc' target='_blank'>ROC and AUC Explained</a>"
+                    ]
+                }
+            },
+
+            // Week 2: Intermediate Concepts
+            {
+                day: 8,
+                title: "Support Vector Machines",
+                status: "pending",
+                content: {
+                    topic: "SVMs and Kernel Methods",
+                    whatToLearn: [
+                        "Maximum margin classifiers",
+                        "Kernel trick for non-linear data",
+                        "Hyperparameter tuning"
+                    ],
+                    exercises: [
+                        "Implement SVM on iris dataset",
+                        "Compare linear vs RBF kernels",
+                        "Visualize support vectors"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/svm.html' target='_blank'>scikit-learn SVM</a>",
+                        "Video: <a href='https://www.youtube.com/watch?v=efR1C6CvhmE' target='_blank'>SVM Intuition</a>"
+                    ]
+                }
+            },
+            {
+                day: 9,
+                title: "Dimensionality Reduction",
+                status: "pending",
+                content: {
+                    topic: "PCA and Feature Selection",
+                    whatToLearn: [
+                        "Principal Component Analysis (PCA)",
+                        "t-SNE for visualization",
+                        "Feature importance methods"
+                    ],
+                    exercises: [
+                        "Reduce MNIST dimensions with PCA",
+                        "Visualize high-dim data with t-SNE",
+                        "Analyze feature importance in a model"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/decomposition.html#pca' target='_blank'>scikit-learn PCA</a>",
+                        "Interactive: <a href='https://distill.pub/2016/misread-tsne/' target='_blank'>How to Use t-SNE</a>"
+                    ]
+                }
+            },
+            {
+                day: 10,
+                title: "Clustering Algorithms",
+                status: "pending",
+                content: {
+                    topic: "Unsupervised Learning Techniques",
+                    whatToLearn: [
+                        "K-means clustering",
+                        "Hierarchical clustering",
+                        "DBSCAN for density-based clustering"
+                    ],
+                    exercises: [
+                        "Cluster customer data with K-means",
+                        "Determine optimal number of clusters",
+                        "Compare clustering algorithms"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/clustering.html' target='_blank'>scikit-learn Clustering</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/the-5-clustering-algorithms-data-scientists-need-to-know-a36d136ef68' target='_blank'>5 Clustering Algorithms</a>"
+                    ]
+                }
+            },
+            {
+                day: 11,
+                title: "Natural Language Processing Basics",
+                status: "pending",
+                content: {
+                    topic: "Text Processing Fundamentals",
+                    whatToLearn: [
+                        "Tokenization and stemming",
+                        "TF-IDF vectorization",
+                        "Word embeddings introduction"
+                    ],
+                    exercises: [
+                        "Build a spam classifier",
+                        "Create word clouds from text",
+                        "Explore pre-trained word vectors"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction' target='_blank'>scikit-learn Text Processing</a>",
+                        "Book: 'Natural Language Processing in Action'"
+                    ]
+                }
+            },
+            {
+                day: 12,
+                title: "Computer Vision Basics",
+                status: "pending",
+                content: {
+                    topic: "Image Processing Fundamentals",
+                    whatToLearn: [
+                        "Convolution operations",
+                        "Edge detection filters",
+                        "Image augmentation techniques"
+                    ],
+                    exercises: [
+                        "Implement Sobel edge detection",
+                        "Augment image dataset",
+                        "Build an image classifier with OpenCV"
+                    ],
+                    resources: [
+                        "<a href='https://opencv.org/' target='_blank'>OpenCV Documentation</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/computer-vision-for-beginners-part-1-7cca775f58ef' target='_blank'>Computer Vision for Beginners</a>"
+                    ]
+                }
+            },
+            {
+                day: 13,
+                title: "Hyperparameter Tuning",
+                status: "pending",
+                content: {
+                    topic: "Optimizing Model Performance",
+                    whatToLearn: [
+                        "Grid search vs random search",
+                        "Bayesian optimization",
+                        "Early stopping techniques"
+                    ],
+                    exercises: [
+                        "Tune a random forest with GridSearchCV",
+                        "Implement early stopping for a neural network",
+                        "Compare tuning methods"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/grid_search.html' target='_blank'>scikit-learn Model Selection</a>",
+                        "Article: <a href='https://towardsdatascience.com/hyperparameter-tuning-c5619e7e6624' target='_blank'>Hyperparameter Tuning Guide</a>"
+                    ]
+                }
+            },
+            {
+                day: 14,
+                title: "Data Pipelines",
+                status: "pending",
+                content: {
+                    topic: "Building ML Workflows",
+                    whatToLearn: [
+                        "scikit-learn pipelines",
+                        "Feature unions",
+                        "Custom transformers"
+                    ],
+                    exercises: [
+                        "Create a complete preprocessing pipeline",
+                        "Build a custom feature selector",
+                        "Deploy a pipeline as a web service"
+                    ],
+                    resources: [
+                        "<a href='https://scikit-learn.org/stable/modules/compose.html' target='_blank'>scikit-learn Pipelines</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/creating-custom-transformers-for-scikit-learn-pipelines-d3d51852ecc1' target='_blank'>Custom Transformers</a>"
+                    ]
+                }
+            },
+
+            // Week 3: Deep Learning
+            {
+                day: 15,
+                title: "Introduction to TensorFlow/Keras",
+                status: "pending",
+                content: {
+                    topic: "Deep Learning Frameworks",
+                    whatToLearn: [
+                        "TensorFlow basics",
+                        "Keras sequential API",
+                        "Training neural networks"
+                    ],
+                    exercises: [
+                        "Build a simple feedforward network",
+                        "Train on Fashion MNIST dataset",
+                        "Visualize training metrics"
+                    ],
+                    resources: [
+                        "<a href='https://www.tensorflow.org/tutorials' target='_blank'>TensorFlow Tutorials</a>",
+                        "Book: 'Deep Learning with Python' by François Chollet"
+                    ]
+                }
+            },
+            {
+                day: 16,
+                title: "Convolutional Neural Networks",
+                status: "pending",
+                content: {
+                    topic: "Image Recognition with CNNs",
+                    whatToLearn: [
+                        "Convolution and pooling layers",
+                        "Common architectures (LeNet, AlexNet)",
+                        "Transfer learning"
+                    ],
+                    exercises: [
+                        "Implement a CNN for CIFAR-10",
+                        "Use pre-trained ResNet models",
+                        "Visualize CNN filters"
+                    ],
+                    resources: [
+                        "<a href='https://cs231n.github.io/convolutional-networks/' target='_blank'>Stanford CNN Guide</a>",
+                        "Interactive: <a href='https://poloclub.github.io/cnn-explainer/' target='_blank'>CNN Explainer</a>"
+                    ]
+                }
+            },
+            {
+                day: 17,
+                title: "Recurrent Neural Networks",
+                status: "pending",
+                content: {
+                    topic: "Sequential Data Processing",
+                    whatToLearn: [
+                        "RNN and LSTM architectures",
+                        "Time series forecasting",
+                        "Sequence-to-sequence models"
+                    ],
+                    exercises: [
+                        "Predict stock prices with LSTMs",
+                        "Generate text character-by-character",
+                        "Implement attention mechanism"
+                    ],
+                    resources: [
+                        "<a href='https://colah.github.io/posts/2015-08-Understanding-LSTMs/' target='_blank'>Understanding LSTMs</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/illustrated-guide-to-lstms-and-gru-s-a-step-by-step-explanation-44e9eb85bf21' target='_blank'>LSTMs and GRUs</a>"
+                    ]
+                }
+            },
+            {
+                day: 18,
+                title: "Transformer Architectures",
+                status: "pending",
+                content: {
+                    topic: "Attention Is All You Need",
+                    whatToLearn: [
+                        "Self-attention mechanism",
+                        "BERT and GPT architectures",
+                        "Hugging Face Transformers"
+                    ],
+                    exercises: [
+                        "Fine-tune BERT for text classification",
+                        "Generate text with GPT-2",
+                        "Implement attention from scratch"
+                    ],
+                    resources: [
+                        "<a href='https://huggingface.co/course/chapter1' target='_blank'>Hugging Face Course</a>",
+                        "Paper: <a href='https://arxiv.org/abs/1706.03762' target='_blank'>Original Transformer Paper</a>"
+                    ]
+                }
+            },
+            {
+                day: 19,
+                title: "Generative Adversarial Networks",
+                status: "pending",
+                content: {
+                    topic: "Generative Models with GANs",
+                    whatToLearn: [
+                        "Generator vs discriminator",
+                        "DCGAN architecture",
+                        "Training challenges"
+                    ],
+                    exercises: [
+                        "Train a GAN on MNIST digits",
+                        "Generate fake faces with StyleGAN",
+                        "Implement Wasserstein loss"
+                    ],
+                    resources: [
+                        "<a href='https://github.com/nashory/gans-awesome-applications' target='_blank'>GAN Applications</a>",
+                        "Tutorial: <a href='https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/' target='_blank'>GANs Explained</a>"
+                    ]
+                }
+            },
+            {
+                day: 20,
+                title: "Reinforcement Learning Basics",
+                status: "pending",
+                content: {
+                    topic: "Q-Learning and Policy Gradients",
+                    whatToLearn: [
+                        "Markov Decision Processes",
+                        "Deep Q Networks (DQN)",
+                        "OpenAI Gym environments"
+                    ],
+                    exercises: [
+                        "Solve CartPole with Q-learning",
+                        "Train an agent to play Pong",
+                        "Implement experience replay"
+                    ],
+                    resources: [
+                        "<a href='https://gym.openai.com/' target='_blank'>OpenAI Gym</a>",
+                        "Book: 'Deep Reinforcement Learning Hands-On'"
+                    ]
+                }
+            },
+            {
+                day: 21,
+                title: "Model Deployment",
+                status: "pending",
+                content: {
+                    topic: "Putting Models into Production",
+                    whatToLearn: [
+                        "Flask/Django web APIs",
+                        "ONNX model format",
+                        "Docker containers"
+                    ],
+                    exercises: [
+                        "Deploy a model as a REST API",
+                        "Convert model to ONNX format",
+                        "Containerize an ML service"
+                    ],
+                    resources: [
+                        "<a href='https://www.oreilly.com/library/view/machine-learning-book/9781492048739/' target='_blank'>ML Engineering Book</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/deploying-a-machine-learning-model-as-a-rest-api-4a03b865c166' target='_blank'>Model Deployment Guide</a>"
+                    ]
+                }
+            },
+
+            // Week 4: Advanced Topics
+            {
+                day: 22,
+                title: "AutoML Techniques",
+                status: "pending",
+                content: {
+                    topic: "Automated Machine Learning",
+                    whatToLearn: [
+                        "Neural architecture search",
+                        "Hyperparameter optimization",
+                        "Auto-sklearn and AutoKeras"
+                    ],
+                    exercises: [
+                        "Compare AutoML frameworks",
+                        "Automate feature engineering",
+                        "Optimize a pipeline with TPOT"
+                    ],
+                    resources: [
+                        "<a href='https://automl.github.io/auto-sklearn/master/' target='_blank'>auto-sklearn</a>",
+                        "Article: <a href='https://towardsdatascience.com/a-complete-guide-to-automl-and-neural-architecture-search-7db094aafb5e' target='_blank'>AutoML Guide</a>"
+                    ]
+                }
+            },
+            {
+                day: 23,
+                title: "Explainable AI",
+                status: "pending",
+                content: {
+                    topic: "Model Interpretability",
+                    whatToLearn: [
+                        "SHAP and LIME methods",
+                        "Attention visualization",
+                        "Model debugging"
+                    ],
+                    exercises: [
+                        "Explain black-box model predictions",
+                        "Visualize feature importance",
+                        "Identify model biases"
+                    ],
+                    resources: [
+                        "<a href='https://github.com/slundberg/shap' target='_blank'>SHAP Library</a>",
+                        "Book: 'Interpretable Machine Learning'"
+                    ]
+                }
+            },
+            {
+                day: 24,
+                title: "Federated Learning",
+                status: "pending",
+                content: {
+                    topic: "Privacy-Preserving ML",
+                    whatToLearn: [
+                        "Distributed model training",
+                        "Differential privacy",
+                        "Secure aggregation"
+                    ],
+                    exercises: [
+                        "Simulate federated learning setup",
+                        "Implement model averaging",
+                        "Add differential privacy"
+                    ],
+                    resources: [
+                        "<a href='https://www.tensorflow.org/federated' target='_blank'>TensorFlow Federated</a>",
+                        "Paper: <a href='https://arxiv.org/abs/1602.05629' target='_blank'>Federated Learning Original Paper</a>"
+                    ]
+                }
+            },
+            {
+                day: 25,
+                title: "Graph Neural Networks",
+                status: "pending",
+                content: {
+                    topic: "Learning on Graph Data",
+                    whatToLearn: [
+                        "Message passing networks",
+                        "Graph convolutional layers",
+                        "PyTorch Geometric"
+                    ],
+                    exercises: [
+                        "Classify nodes in a citation network",
+                        "Predict molecular properties",
+                        "Visualize graph embeddings"
+                    ],
+                    resources: [
+                        "<a href='https://pytorch-geometric.readthedocs.io/en/latest/' target='_blank'>PyTorch Geometric</a>",
+                        "Tutorial: <a href='https://towardsdatascience.com/a-gentle-introduction-to-graph-neural-network-basics-deepwalk-and-graphsage-db5d540d50b3' target='_blank'>GNN Basics</a>"
+                    ]
+                }
+            },
+            {
+                day: 26,
+                title: "Meta-Learning",
+                status: "pending",
+                content: {
+                    topic: "Learning to Learn",
+                    whatToLearn: [
+                        "Model-agnostic meta-learning (MAML)",
+                        "Few-shot learning",
+                        "Prototypical networks"
+                    ],
+                    exercises: [
+                        "Implement MAML on Omniglot",
+                        "Train a few-shot classifier",
+                        "Compare meta-learning approaches"
+                    ],
+                    resources: [
+                        "<a href='https://github.com/learnables/learn2learn' target='_blank'>Learn2Learn Library</a>",
+                        "Paper: <a href='https://arxiv.org/abs/1703.03400' target='_blank'>MAML Paper</a>"
+                    ]
+                }
+            },
+            {
+                day: 27,
+                title: "AI Ethics",
+                status: "pending",
+                content: {
+                    topic: "Responsible AI Development",
+                    whatToLearn: [
+                        "Bias and fairness metrics",
+                        "Model cards",
+                        "AI regulations"
+                    ],
+                    exercises: [
+                        "Audit a model for biases",
+                        "Create a model card",
+                        "Case studies of AI failures"
+                    ],
+                    resources: [
+                        "<a href='https://pair.withgoogle.com/' target='_blank'>PAIR Guidebook</a>",
+                        "Book: 'Weapons of Math Destruction'"
+                    ]
+                }
+            },
+            {
+                day: 28,
+                title: "Edge AI",
+                status: "pending",
+                content: {
+                    topic: "On-Device Machine Learning",
+                    whatToLearn: [
+                        "Model quantization",
+                        "TensorFlow Lite",
+                        "Hardware accelerators"
+                    ],
+                    exercises: [
+                        "Convert model for mobile deployment",
+                        "Benchmark model performance",
+                        "Implement a tinyML project"
+                    ],
+                    resources: [
+                        "<a href='https://www.tensorflow.org/lite' target='_blank'>TensorFlow Lite</a>",
+                        "Book: 'TinyML: Machine Learning with TensorFlow Lite'"
+                    ]
+                }
+            },
+            {
+                day: 29,
+                title: "AI Research Paper Reading",
+                status: "pending",
+                content: {
+                    topic: "Navigating Academic Literature",
+                    whatToLearn: [
+                        "Paper structure (abstract, methodology, results)",
+                        "Reproducing research",
+                        "Staying updated"
+                    ],
+                    exercises: [
+                        "Annotate a seminal paper",
+                        "Implement a paper's methodology",
+                        "Write a paper summary"
+                    ],
+                    resources: [
+                        "<a href='https://arxiv.org/' target='_blank'>arXiv.org</a>",
+                        "<a href='https://paperswithcode.com/' target='_blank'>Papers With Code</a>"
+                    ]
+                }
+            },
+            {
+                day: 30,
+                title: "Capstone Project",
+                status: "pending",
+                content: {
+                    topic: "End-to-End AI Project",
+                    whatToLearn: [
+                        "Problem scoping",
+                        "Data collection and cleaning",
+                        "Model deployment"
+                    ],
+                    exercises: [
+                        "Identify a real-world problem",
+                        "Build a complete solution",
+                        "Create documentation"
+                    ],
+                    resources: [
+                        "<a href='https://www.kaggle.com/' target='_blank'>Kaggle for datasets</a>",
+                        "Article: <a href='https://towardsdatascience.com/a-complete-machine-learning-project-walk-through-in-python-part-one-c62152f39420' target='_blank'>ML Project Walkthrough</a>"
+                    ]
+                }
+            }
+        ];
+
+        // DOM Elements
+        const learningPathContainer = document.getElementById('learningPath');
+        const toggleAllBtn = document.getElementById('toggleAllBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        // Initialize app
+        function init() {
+            renderLearningPath();
+            updateProgress();
+            
+            // Set today's date for new lessons
+            const todayInput = document.getElementById('lessonDate');
+            if (todayInput) {
+                todayInput.valueAsDate = new Date();
+            }
+        }
+        
+        // Render the learning path
+        function renderLearningPath() {
+            learningPathContainer.innerHTML = '';
+            
+            learningPath.forEach((day, index) => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                dayCard.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-title">Day ${day.day}: ${day.title}</div>
+                        <div class="day-status status-${day.status}">${day.status}</div>
+                    </div>
+                    <div class="day-content">
+                        <h3 class="lesson-topic">${day.content.topic}</h3>
+                        <div class="lesson-content">
+                            ${renderLessonContent(day.content)}
+                        </div>
+                    </div>
+                `;
+                
+                // Add click event to toggle content
+                const header = dayCard.querySelector('.day-header');
+                header.addEventListener('click', () => {
+                    dayCard.classList.toggle('active');
+                });
+                
+                learningPathContainer.appendChild(dayCard);
+            });
+        }
+        
+        // Render lesson content sections
+        function renderLessonContent(content) {
+            let html = '';
+            
+            if (content.whatToLearn) {
+                html += `
+                    <div class="lesson-section">
+                        <div class="section-title">📖 What You'll Learn:</div>
+                        <div class="section-content">
+                            <ul>
+                                ${content.whatToLearn.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (content.exercises) {
+                html += `
+                    <div class="lesson-section">
+                        <div class="section-title">✍️ Exercises:</div>
+                        <div class="section-content">
+                            <ul>
+                                ${content.exercises.map(ex => `<li>${ex}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (content.resources) {
+                html += `
+                    <div class="lesson-section">
+                        <div class="section-title">🔗 Resources:</div>
+                        <div class="section-content">
+                            <ul class="resources-list">
+                                ${content.resources.map(res => `<li>${res}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (content.codeExample) {
+                html += `
+                    <div class="lesson-section">
+                        <div class="section-title">💻 Code Example:</div>
+                        <div class="section-content">
+                            <pre><code>${content.codeExample}</code></pre>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return html;
+        }
+        
+        // Update progress
+        function updateProgress() {
+            const totalDays = learningPath.length;
+            const completedDays = learningPath.filter(day => day.status === 'completed').length;
+            const percentage = Math.round((completedDays / totalDays) * 100);
+            
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${percentage}% Complete`;
+        }
+        
+        // Toggle all day cards
+        function toggleAllCards() {
+            const cards = document.querySelectorAll('.day-card');
+            const allActive = Array.from(cards).every(card => card.classList.contains('active'));
+            
+            cards.forEach(card => {
+                if (allActive) {
+                    card.classList.remove('active');
+                } else {
+                    card.classList.add('active');
+                }
+            });
+            
+            toggleAllBtn.textContent = allActive ? 'Expand All Days' : 'Collapse All Days';
+        }
+        
+        // Event Listeners
+        toggleAllBtn.addEventListener('click', toggleAllCards);
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
