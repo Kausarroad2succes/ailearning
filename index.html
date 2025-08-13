@@ -33,6 +33,9 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
         }
         
         h1 {
@@ -41,6 +44,7 @@
             margin-bottom: 30px;
             border-bottom: 2px solid var(--accent);
             padding-bottom: 10px;
+            grid-column: 1 / -1;
         }
         
         .learning-path {
@@ -92,6 +96,11 @@
         .status-completed {
             background-color: #d4edda;
             color: #155724;
+        }
+        
+        .status-in-progress {
+            background-color: #cce5ff;
+            color: #004085;
         }
         
         .day-content {
@@ -192,6 +201,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            grid-column: 1 / -1;
         }
         
         .progress-bar {
@@ -215,7 +225,293 @@
             text-align: center;
         }
         
+        /* Editing Panel Styles */
+        .editing-panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .editing-panel h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .status-controls {
+            margin-bottom: 20px;
+        }
+        
+        .status-controls label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .status-select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        .notes-section {
+            margin-bottom: 20px;
+        }
+        
+        .notes-section label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .notes-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .save-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        
+        .save-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .user-notes {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .user-notes h3 {
+            margin-top: 0;
+            color: var(--secondary);
+        }
+        
+        .note-item {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .note-date {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .note-content {
+            font-size: 0.9rem;
+        }
+        
+        /* Calendar styles */
+        .calendar-container {
+            margin-top: 20px;
+        }
+        
+        .calendar-container h3 {
+            margin-top: 0;
+            color: var(--secondary);
+        }
+        
+        .calendar-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .admin-btn {
+            background-color: var(--warning);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .admin-modal h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        .admin-form-group {
+            margin-bottom: 20px;
+        }
+
+        .admin-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .admin-form-group input,
+        .admin-form-group textarea,
+        .admin-form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .admin-form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .admin-day-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .admin-day-btn {
+            padding: 5px 10px;
+            background-color: #eee;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .admin-day-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .admin-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .admin-save-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .admin-close-btn {
+            background-color: var(--warning);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .login-form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .login-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
         @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .editing-panel {
+                position: static;
+                margin-top: 30px;
+            }
+            
             .day-header {
                 flex-direction: column;
                 align-items: flex-start;
@@ -229,11 +525,21 @@
             .progress-bar {
                 width: 100%;
             }
+
+            .admin-modal-content {
+                width: 95%;
+                padding: 15px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Admin Button -->
+        <div class="admin-panel">
+            <button class="admin-btn" id="adminBtn">Admin</button>
+        </div>
+
         <h1>📚 30-Day AI Learning Path</h1>
         
         <div class="progress-container">
@@ -248,16 +554,106 @@
         <div class="learning-path" id="learningPath">
             <!-- Days will be added here by JavaScript -->
         </div>
+        
+        <!-- Editing Panel -->
+        <div class="editing-panel" id="editingPanel">
+            <h2>📝 Learning Tracker</h2>
+            <div class="status-controls">
+                <label for="statusSelect">Update Progress:</label>
+                <select id="statusSelect" class="status-select">
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            
+            <div class="calendar-container">
+                <label for="lessonDate">Date Completed:</label>
+                <input type="date" id="lessonDate" class="calendar-input">
+            </div>
+            
+            <div class="notes-section">
+                <label for="lessonNotes">Add Notes:</label>
+                <textarea id="lessonNotes" class="notes-textarea" placeholder="Add your notes, thoughts, or resources..."></textarea>
+            </div>
+            
+            <button class="save-btn" id="saveBtn">Save Progress</button>
+            
+            <div class="user-notes">
+                <h3>Your Notes</h3>
+                <div id="notesContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-modal-content">
+            <h2>Admin Login</h2>
+            <div class="login-form-group">
+                <label for="adminPassword">Password:</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+            </div>
+            <button class="login-btn" id="loginBtn">Login</button>
+        </div>
+    </div>
+
+    <!-- Admin Edit Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-modal-content">
+            <h2>Admin Panel - Edit Learning Path</h2>
+            
+            <div class="admin-day-selector" id="adminDaySelector">
+                <!-- Day buttons will be added here -->
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminDayTitle">Day Title:</label>
+                <input type="text" id="adminDayTitle">
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminTopic">Topic:</label>
+                <input type="text" id="adminTopic">
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminWhatToLearn">What You'll Learn (one per line):</label>
+                <textarea id="adminWhatToLearn"></textarea>
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminExercises">Exercises (one per line):</label>
+                <textarea id="adminExercises"></textarea>
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminResources">Resources (one per line, HTML links):</label>
+                <textarea id="adminResources"></textarea>
+            </div>
+            
+            <div class="admin-form-group">
+                <label for="adminCodeExample">Code Example:</label>
+                <textarea id="adminCodeExample"></textarea>
+            </div>
+            
+            <div class="admin-actions">
+                <button class="admin-close-btn" id="adminCloseBtn">Close</button>
+                <button class="admin-save-btn" id="adminSaveBtn">Save Changes</button>
+            </div>
+        </div>
     </div>
 
     <script>
         // 30-Day Learning Path Data
-        const learningPath = [
+        let learningPath = [
             // Week 1: Fundamentals
             {
                 day: 1,
                 title: "Python Basics & Setup",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Programming Fundamentals with Python",
                     whatToLearn: [
@@ -291,6 +687,8 @@ df = pd.DataFrame(data)`
                 day: 2,
                 title: "Math for AI Fundamentals",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Essential Mathematics for Machine Learning",
                     whatToLearn: [
@@ -314,6 +712,8 @@ df = pd.DataFrame(data)`
                 day: 3,
                 title: "First Machine Learning Model",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Introduction to Supervised Learning",
                     whatToLearn: [
@@ -354,6 +754,8 @@ print("Prediction for input 4:", prediction)`
                 day: 4,
                 title: "Classification with Logistic Regression",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Binary Classification Models",
                     whatToLearn: [
@@ -376,6 +778,8 @@ print("Prediction for input 4:", prediction)`
                 day: 5,
                 title: "Neural Networks Fundamentals",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Introduction to Deep Learning",
                     whatToLearn: [
@@ -398,6 +802,8 @@ print("Prediction for input 4:", prediction)`
                 day: 6,
                 title: "Decision Trees and Random Forests",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Tree-Based Models",
                     whatToLearn: [
@@ -420,6 +826,8 @@ print("Prediction for input 4:", prediction)`
                 day: 7,
                 title: "Model Evaluation Metrics",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Measuring Model Performance",
                     whatToLearn: [
@@ -444,6 +852,8 @@ print("Prediction for input 4:", prediction)`
                 day: 8,
                 title: "Support Vector Machines",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "SVMs and Kernel Methods",
                     whatToLearn: [
@@ -466,6 +876,8 @@ print("Prediction for input 4:", prediction)`
                 day: 9,
                 title: "Dimensionality Reduction",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "PCA and Feature Selection",
                     whatToLearn: [
@@ -488,6 +900,8 @@ print("Prediction for input 4:", prediction)`
                 day: 10,
                 title: "Clustering Algorithms",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Unsupervised Learning Techniques",
                     whatToLearn: [
@@ -510,6 +924,8 @@ print("Prediction for input 4:", prediction)`
                 day: 11,
                 title: "Natural Language Processing Basics",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Text Processing Fundamentals",
                     whatToLearn: [
@@ -532,6 +948,8 @@ print("Prediction for input 4:", prediction)`
                 day: 12,
                 title: "Computer Vision Basics",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Image Processing Fundamentals",
                     whatToLearn: [
@@ -554,6 +972,8 @@ print("Prediction for input 4:", prediction)`
                 day: 13,
                 title: "Hyperparameter Tuning",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Optimizing Model Performance",
                     whatToLearn: [
@@ -576,6 +996,8 @@ print("Prediction for input 4:", prediction)`
                 day: 14,
                 title: "Data Pipelines",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Building ML Workflows",
                     whatToLearn: [
@@ -600,6 +1022,8 @@ print("Prediction for input 4:", prediction)`
                 day: 15,
                 title: "Introduction to TensorFlow/Keras",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Deep Learning Frameworks",
                     whatToLearn: [
@@ -622,6 +1046,8 @@ print("Prediction for input 4:", prediction)`
                 day: 16,
                 title: "Convolutional Neural Networks",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Image Recognition with CNNs",
                     whatToLearn: [
@@ -644,6 +1070,8 @@ print("Prediction for input 4:", prediction)`
                 day: 17,
                 title: "Recurrent Neural Networks",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Sequential Data Processing",
                     whatToLearn: [
@@ -666,6 +1094,8 @@ print("Prediction for input 4:", prediction)`
                 day: 18,
                 title: "Transformer Architectures",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Attention Is All You Need",
                     whatToLearn: [
@@ -688,6 +1118,8 @@ print("Prediction for input 4:", prediction)`
                 day: 19,
                 title: "Generative Adversarial Networks",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Generative Models with GANs",
                     whatToLearn: [
@@ -710,6 +1142,8 @@ print("Prediction for input 4:", prediction)`
                 day: 20,
                 title: "Reinforcement Learning Basics",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Q-Learning and Policy Gradients",
                     whatToLearn: [
@@ -732,6 +1166,8 @@ print("Prediction for input 4:", prediction)`
                 day: 21,
                 title: "Model Deployment",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Putting Models into Production",
                     whatToLearn: [
@@ -756,6 +1192,8 @@ print("Prediction for input 4:", prediction)`
                 day: 22,
                 title: "AutoML Techniques",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Automated Machine Learning",
                     whatToLearn: [
@@ -778,6 +1216,8 @@ print("Prediction for input 4:", prediction)`
                 day: 23,
                 title: "Explainable AI",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Model Interpretability",
                     whatToLearn: [
@@ -800,6 +1240,8 @@ print("Prediction for input 4:", prediction)`
                 day: 24,
                 title: "Federated Learning",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Privacy-Preserving ML",
                     whatToLearn: [
@@ -822,6 +1264,8 @@ print("Prediction for input 4:", prediction)`
                 day: 25,
                 title: "Graph Neural Networks",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Learning on Graph Data",
                     whatToLearn: [
@@ -844,6 +1288,8 @@ print("Prediction for input 4:", prediction)`
                 day: 26,
                 title: "Meta-Learning",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Learning to Learn",
                     whatToLearn: [
@@ -866,6 +1312,8 @@ print("Prediction for input 4:", prediction)`
                 day: 27,
                 title: "AI Ethics",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Responsible AI Development",
                     whatToLearn: [
@@ -888,6 +1336,8 @@ print("Prediction for input 4:", prediction)`
                 day: 28,
                 title: "Edge AI",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "On-Device Machine Learning",
                     whatToLearn: [
@@ -910,6 +1360,8 @@ print("Prediction for input 4:", prediction)`
                 day: 29,
                 title: "AI Research Paper Reading",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "Navigating Academic Literature",
                     whatToLearn: [
@@ -932,6 +1384,8 @@ print("Prediction for input 4:", prediction)`
                 day: 30,
                 title: "Capstone Project",
                 status: "pending",
+                completedDate: null,
+                notes: [],
                 content: {
                     topic: "End-to-End AI Project",
                     whatToLearn: [
@@ -957,17 +1411,58 @@ print("Prediction for input 4:", prediction)`
         const toggleAllBtn = document.getElementById('toggleAllBtn');
         const progressFill = document.getElementById('progressFill');
         const progressText = document.getElementById('progressText');
+        const statusSelect = document.getElementById('statusSelect');
+        const lessonNotes = document.getElementById('lessonNotes');
+        const saveBtn = document.getElementById('saveBtn');
+        const notesContainer = document.getElementById('notesContainer');
+        const lessonDate = document.getElementById('lessonDate');
+        
+        // Admin elements
+        const adminBtn = document.getElementById('adminBtn');
+        const loginModal = document.getElementById('loginModal');
+        const adminModal = document.getElementById('adminModal');
+        const adminPassword = document.getElementById('adminPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const adminCloseBtn = document.getElementById('adminCloseBtn');
+        const adminSaveBtn = document.getElementById('adminSaveBtn');
+        const adminDaySelector = document.getElementById('adminDaySelector');
+        const adminDayTitle = document.getElementById('adminDayTitle');
+        const adminTopic = document.getElementById('adminTopic');
+        const adminWhatToLearn = document.getElementById('adminWhatToLearn');
+        const adminExercises = document.getElementById('adminExercises');
+        const adminResources = document.getElementById('adminResources');
+        const adminCodeExample = document.getElementById('adminCodeExample');
+        
+        // Current selected day
+        let currentSelectedDay = null;
+        let currentAdminDay = 0;
+        let isAdmin = false;
         
         // Initialize app
         function init() {
+            // Load saved data from localStorage if available
+            const savedData = localStorage.getItem('aiLearningPathData');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                parsedData.forEach((savedDay, index) => {
+                    if (index < learningPath.length) {
+                        learningPath[index].status = savedDay.status;
+                        learningPath[index].notes = savedDay.notes;
+                        learningPath[index].completedDate = savedDay.completedDate;
+                    }
+                });
+            }
+            
             renderLearningPath();
             updateProgress();
             
             // Set today's date for new lessons
-            const todayInput = document.getElementById('lessonDate');
-            if (todayInput) {
-                todayInput.valueAsDate = new Date();
+            if (lessonDate) {
+                lessonDate.valueAsDate = new Date();
             }
+            
+            // Initialize admin day selector
+            renderAdminDaySelector();
         }
         
         // Render the learning path
@@ -977,15 +1472,17 @@ print("Prediction for input 4:", prediction)`
             learningPath.forEach((day, index) => {
                 const dayCard = document.createElement('div');
                 dayCard.className = 'day-card';
+                dayCard.dataset.dayIndex = index;
                 dayCard.innerHTML = `
                     <div class="day-header">
                         <div class="day-title">Day ${day.day}: ${day.title}</div>
-                        <div class="day-status status-${day.status}">${day.status}</div>
+                        <div class="day-status status-${day.status}">${day.status.replace('-', ' ')}</div>
                     </div>
                     <div class="day-content">
                         <h3 class="lesson-topic">${day.content.topic}</h3>
                         <div class="lesson-content">
                             ${renderLessonContent(day.content)}
+                            ${day.notes.length > 0 ? renderUserNotes(day.notes) : ''}
                         </div>
                     </div>
                 `;
@@ -994,6 +1491,8 @@ print("Prediction for input 4:", prediction)`
                 const header = dayCard.querySelector('.day-header');
                 header.addEventListener('click', () => {
                     dayCard.classList.toggle('active');
+                    // Update editing panel for selected day
+                    updateEditingPanel(index);
                 });
                 
                 learningPathContainer.appendChild(dayCard);
@@ -1057,6 +1556,65 @@ print("Prediction for input 4:", prediction)`
             return html;
         }
         
+        // Render user notes
+        function renderUserNotes(notes) {
+            return `
+                <div class="lesson-section">
+                    <div class="section-title">📝 Your Notes:</div>
+                    <div class="section-content">
+                        ${notes.map(note => `
+                            <div class="note-item">
+                                <div class="note-date">${new Date(note.date).toLocaleDateString()}</div>
+                                <div class="note-content">${note.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update editing panel for selected day
+        function updateEditingPanel(dayIndex) {
+            currentSelectedDay = dayIndex;
+            const day = learningPath[dayIndex];
+            
+            // Update status select
+            statusSelect.value = day.status;
+            
+            // Update date if completed
+            if (day.completedDate) {
+                lessonDate.valueAsDate = new Date(day.completedDate);
+            } else {
+                lessonDate.valueAsDate = new Date();
+            }
+            
+            // Clear notes textarea
+            lessonNotes.value = '';
+            
+            // Render notes in the editing panel
+            renderNotesInPanel(day.notes);
+        }
+        
+        // Render notes in the editing panel
+        function renderNotesInPanel(notes) {
+            notesContainer.innerHTML = '';
+            
+            if (notes.length === 0) {
+                notesContainer.innerHTML = '<p>No notes yet. Add your first note!</p>';
+                return;
+            }
+            
+            notes.forEach(note => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note-item';
+                noteElement.innerHTML = `
+                    <div class="note-date">${new Date(note.date).toLocaleDateString()}</div>
+                    <div class="note-content">${note.text}</div>
+                `;
+                notesContainer.appendChild(noteElement);
+            });
+        }
+        
         // Update progress
         function updateProgress() {
             const totalDays = learningPath.length;
@@ -1083,8 +1641,153 @@ print("Prediction for input 4:", prediction)`
             toggleAllBtn.textContent = allActive ? 'Expand All Days' : 'Collapse All Days';
         }
         
+        // Save progress for current day
+        function saveProgress() {
+            if (currentSelectedDay === null) return;
+            
+            const day = learningPath[currentSelectedDay];
+            const noteText = lessonNotes.value.trim();
+            const selectedStatus = statusSelect.value;
+            const selectedDate = lessonDate.value;
+            
+            // Update day status
+            day.status = selectedStatus;
+            
+            // Update completed date if marked as completed
+            if (selectedStatus === 'completed' && !day.completedDate) {
+                day.completedDate = selectedDate;
+            }
+            
+            // Add note if provided
+            if (noteText) {
+                day.notes.push({
+                    text: noteText,
+                    date: new Date().toISOString()
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('aiLearningPathData', JSON.stringify(learningPath));
+            
+            // Update UI
+            renderLearningPath();
+            updateProgress();
+            renderNotesInPanel(day.notes);
+            
+            // Clear notes textarea
+            lessonNotes.value = '';
+            
+            // Show success message
+            alert('Progress saved successfully!');
+        }
+        
+        // Admin functions
+        function renderAdminDaySelector() {
+            adminDaySelector.innerHTML = '';
+            
+            // Create buttons for each day
+            for (let i = 0; i < learningPath.length; i++) {
+                const dayBtn = document.createElement('button');
+                dayBtn.className = 'admin-day-btn';
+                dayBtn.textContent = `Day ${i + 1}`;
+                dayBtn.dataset.dayIndex = i;
+                
+                if (i === currentAdminDay) {
+                    dayBtn.classList.add('active');
+                }
+                
+                dayBtn.addEventListener('click', () => {
+                    currentAdminDay = i;
+                    loadAdminDayData(i);
+                    document.querySelectorAll('.admin-day-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    dayBtn.classList.add('active');
+                });
+                
+                adminDaySelector.appendChild(dayBtn);
+            }
+        }
+        
+        function loadAdminDayData(dayIndex) {
+            const day = learningPath[dayIndex];
+            
+            adminDayTitle.value = day.title;
+            adminTopic.value = day.content.topic;
+            adminWhatToLearn.value = day.content.whatToLearn.join('\n');
+            adminExercises.value = day.content.exercises.join('\n');
+            adminResources.value = day.content.resources.join('\n');
+            adminCodeExample.value = day.content.codeExample || '';
+        }
+        
+        function saveAdminChanges() {
+            const day = learningPath[currentAdminDay];
+            
+            // Update day data
+            day.title = adminDayTitle.value;
+            day.content.topic = adminTopic.value;
+            day.content.whatToLearn = adminWhatToLearn.value.split('\n').filter(line => line.trim() !== '');
+            day.content.exercises = adminExercises.value.split('\n').filter(line => line.trim() !== '');
+            day.content.resources = adminResources.value.split('\n').filter(line => line.trim() !== '');
+            day.content.codeExample = adminCodeExample.value;
+            
+            // Save to localStorage
+            localStorage.setItem('aiLearningPathData', JSON.stringify(learningPath));
+            
+            // Update UI
+            renderLearningPath();
+            
+            // Show success message
+            alert('Changes saved successfully!');
+        }
+        
+        function showAdminModal() {
+            if (!isAdmin) {
+                loginModal.style.display = 'flex';
+                return;
+            }
+            
+            loadAdminDayData(currentAdminDay);
+            adminModal.style.display = 'flex';
+        }
+        
+        function hideAdminModal() {
+            adminModal.style.display = 'none';
+        }
+        
+        function hideLoginModal() {
+            loginModal.style.display = 'none';
+        }
+        
+        function verifyAdminPassword() {
+            if (adminPassword.value === 'kausarj2ai') {
+                isAdmin = true;
+                hideLoginModal();
+                showAdminModal();
+            } else {
+                alert('Incorrect password!');
+            }
+        }
+        
         // Event Listeners
         toggleAllBtn.addEventListener('click', toggleAllCards);
+        saveBtn.addEventListener('click', saveProgress);
+        
+        // Admin event listeners
+        adminBtn.addEventListener('click', showAdminModal);
+        loginBtn.addEventListener('click', verifyAdminPassword);
+        adminCloseBtn.addEventListener('click', hideAdminModal);
+        adminSaveBtn.addEventListener('click', saveAdminChanges);
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                hideLoginModal();
+            }
+            if (e.target === adminModal) {
+                hideAdminModal();
+            }
+        });
         
         // Initialize the app
         init();
